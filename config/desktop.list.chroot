@@ -44,5 +44,5 @@ grub-efi-amd64
 grub2-common
 efibootmgr
 polkitd
-policykit-1-gnome
+mate-polkit
 librsvg2-common
