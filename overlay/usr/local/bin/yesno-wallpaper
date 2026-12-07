@@ -1,0 +1,15 @@
+#!/bin/sh
+# Apply only once per user, to the actual connector names exposed by xfdesktop.
+stamp="$HOME/.config/yesno-wallpaper-initialized"
+[ ! -e "$stamp" ] || exit 0
+for attempt in 1 2 3 4 5; do
+  props=$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || :)
+  if [ -n "$props" ]; then
+    printf '%s\n' "$props" | while IFS= read -r prop; do
+      xfconf-query -c xfce4-desktop -p "$prop" -s /usr/share/backgrounds/yesno/wallpaper.svg || exit 1
+    done || exit 1
+    touch "$stamp"
+    exit 0
+  fi
+  sleep 2
+done

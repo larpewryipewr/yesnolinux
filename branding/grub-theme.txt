@@ -1,0 +1,21 @@
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#080d09"
+terminal-font: "Unifont Regular 16"
++ boot_menu {
+  left = 53%
+  top = 29%
+  width = 39%
+  height = 45%
+  item_color = "#b8cdbb"
+  selected_item_color = "#70ff40"
+  item_height = 34
+  item_spacing = 9
+  item_padding = 8
+}
++ label {
+  left = 53%
+  top = 79%
+  text = "Enter: boot   |   Arrows: select"
+  color = "#a4bdab"
+}

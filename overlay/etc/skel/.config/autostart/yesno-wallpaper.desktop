@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=yes!no desktop wallpaper
+Exec=/usr/local/bin/yesno-wallpaper
+OnlyShowIn=XFCE;
+NoDisplay=true

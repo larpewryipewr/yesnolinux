@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+# Preserve Debian package manager identity while branding the user-visible OS.
+cat > /usr/lib/os-release <<'EOF'
+NAME="yes!no Linux"
+PRETTY_NAME="yes!no Linux 0.1 Alpha"
+ID=yesno
+ID_LIKE=debian
+VERSION_ID="0.1"
+VERSION="0.1 Alpha (Debian 13)"
+VERSION_CODENAME=trixie
+HOME_URL="https://github.com/larpewryipewr/yesnolinux"
+BUG_REPORT_URL="https://github.com/larpewryipewr/yesnolinux/issues"
+EOF
+ln -sf ../usr/lib/os-release /etc/os-release
+printf 'yes!no Linux 0.1 Alpha \\n \\l\n' > /etc/issue
+# Use Debian's actual install sequence and module configs; clone branding only.
+cd /etc/calamares
+cp -a branding/debian branding/yesno
+sed -i -E 's/^branding:[[:space:]]*debian[[:space:]]*$/branding: yesno/' settings.conf
+test "$(grep -c '^branding: yesno' settings.conf)" -eq 1
+# Replace Debian logo and display names without editing installer modules.
+cp /usr/share/yesno/logo.png branding/yesno/debian-logo.png
+sed -i -E 's/Debian GNU\/Linux/yes!no Linux/g; s/Debian Linux/yes!no Linux/g; s/([: ]")?Debian"/\1yes!no Linux"/g' branding/yesno/branding.desc
+mkdir -p /etc/default/grub.d
+cat > /etc/default/grub.d/90-yesno.cfg <<'EOF'
+GRUB_DISTRIBUTOR="yes!no Linux"
+GRUB_TIMEOUT_STYLE=menu
+GRUB_TIMEOUT=5
+GRUB_TERMINAL_OUTPUT=gfxterm
+GRUB_GFXMODE=auto
+GRUB_THEME="/boot/grub/themes/yesno/theme.txt"
+EOF
+# Ensure the installed system gets an initramfs for the exact custom kernel.
+test -f /boot/vmlinuz-7.3.8-yesno
+if [ -f /boot/initrd.img-7.3.8-yesno ]; then
+  update-initramfs -u -k 7.3.8-yesno
+else
+  update-initramfs -c -k 7.3.8-yesno
+fi

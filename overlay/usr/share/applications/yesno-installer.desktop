@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install yes!no Linux
+Name[ru]=Установить yes!no Linux
+Comment=Graphical system installer
+Exec=pkexec calamares
+TryExec=calamares
+Icon=/usr/share/yesno/logo.png
+Terminal=false
+Categories=System;

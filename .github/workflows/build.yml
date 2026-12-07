@@ -1,0 +1,25 @@
+name: Build yes!no Linux alpha
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build in Debian 13 container
+        run: |
+          docker run --rm --privileged -v "$PWD:/project" -w /project debian:trixie bash -euxc '
+            apt-get update
+            apt-get install -y sudo
+            bash scripts/dependencies.sh
+            JOBS=2 bash scripts/build-kernel.sh
+            bash scripts/build-iso.sh
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yesno-linux-0.1-alpha-amd64
+          path: dist/
+          if-no-files-found: error
