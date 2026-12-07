@@ -16,4 +16,4 @@ The build checks the kernel signature against the pinned upstream signing key, b
 
 ## Licensing
 
-Original build scripts: MIT. Linux and packages retain their upstream licenses. Before distributing an ISO, provide corresponding source as required by those licenses. The project logo is based on the artwork supplied by the project owner.
+A license for original build scripts has not yet been selected. Linux and packages retain their upstream licenses. Before distributing an ISO, provide corresponding source as required by those licenses. The project logo is based on the artwork supplied by the project owner.
